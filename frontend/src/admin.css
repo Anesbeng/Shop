@@ -1,0 +1,570 @@
+.adm {
+  --bg: #f4f3ef;
+  --card: #ffffff;
+  --ink: #16140f;
+  --muted: #77716a;
+  --line: #e7e4dc;
+  --gold: #b08d57;
+  --red: #c0392b;
+  --green: #2f7a46;
+
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+/* ---------- Layout ---------- */
+.adm-shell {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.adm-side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: #14120e;
+  color: #e9e5db;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 14px;
+  z-index: 60;
+}
+.adm-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 1.05rem;
+  padding: 6px 12px 26px;
+}
+.adm-logo span {
+  color: var(--gold);
+}
+.adm-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.adm-side-foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm .adm-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: #b9b3a6;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.adm .adm-link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+.adm .adm-link.on {
+  background: rgba(176, 141, 87, 0.2);
+  color: #f0d9ab;
+}
+
+.adm-body {
+  min-width: 0;
+}
+.adm-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 36px 0;
+}
+.adm-top h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.adm-burger {
+  display: none;
+}
+.adm-overlay {
+  display: none;
+}
+.adm-content {
+  padding: 6px 36px 80px;
+  max-width: 1180px;
+}
+.adm-content h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 28px 0 14px;
+}
+
+/* ---------- Buttons ---------- */
+.adm button {
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  margin: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.1s;
+}
+.adm button:where(:hover:not(:disabled)) {
+  background: var(--gold);
+}
+.adm button:where(:active:not(:disabled)) {
+  transform: scale(0.98);
+}
+.adm button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.adm .ghost {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.adm .ghost:where(:hover:not(:disabled)) {
+  background: #f4f1ea;
+  color: var(--ink);
+}
+.adm .danger {
+  background: #fdecea;
+  color: var(--red);
+}
+.adm .danger:where(:hover:not(:disabled)) {
+  background: var(--red);
+  color: #fff;
+}
+.adm .chip {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+.adm .chip:where(:hover:not(:disabled)) {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- Forms ---------- */
+.adm .form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 0;
+  max-width: none;
+}
+.adm .form.wide {
+  max-width: 760px;
+}
+.adm .form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.adm .form label.check {
+  flex-direction: row;
+  align-items: center;
+  color: var(--ink);
+}
+.adm .form strong {
+  font-size: 0.9rem;
+}
+.adm .form small {
+  color: var(--muted);
+}
+.adm .row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.adm .row input,
+.adm .row select {
+  flex: 1;
+  min-width: 0;
+}
+.adm .variant-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.adm .variant-row input {
+  flex: 1;
+  min-width: 0;
+}
+.adm .presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.adm input:not([type="checkbox"]):not([type="file"]),
+.adm select,
+.adm textarea {
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfaf7;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--ink);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.adm .form input:not([type="checkbox"]):not([type="file"]),
+.adm .form select,
+.adm .form textarea {
+  width: 100%;
+}
+.adm input:focus,
+.adm select:focus,
+.adm textarea:focus {
+  outline: 0;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.18);
+  background: #fff;
+}
+.adm textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.adm input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed #cfcabd;
+  border-radius: 10px;
+  background: #fbfaf7;
+  font-size: 0.85rem;
+}
+.adm input[type="checkbox"] {
+  accent-color: var(--gold);
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Messages ---------- */
+.adm p.ok,
+.adm p.error {
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  margin: 14px 0;
+}
+.adm p.ok {
+  background: #e6f5ea;
+  color: var(--green);
+}
+.adm p.error {
+  background: #fdecea;
+  color: var(--red);
+}
+
+/* ---------- Tables ---------- */
+.adm .table-wrap {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow-x: auto;
+}
+.adm table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.adm th {
+  text-align: left;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 14px 16px;
+  background: #faf9f6;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.adm td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.adm tbody tr:last-child td {
+  border-bottom: 0;
+}
+.adm tbody tr:hover {
+  background: #fcfbf8;
+}
+.adm td button {
+  padding: 7px 12px;
+  font-size: 0.8rem;
+}
+.adm td.actions {
+  display: table-cell;
+  white-space: nowrap;
+}
+.adm td.actions button + button {
+  margin-inline-start: 6px;
+}
+.adm .thumb {
+  width: 52px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.adm .thumb.big {
+  width: 140px;
+  height: 170px;
+}
+.adm .price-input {
+  width: 120px;
+}
+.adm .search {
+  width: 100%;
+  max-width: 340px;
+  margin: 6px 0 14px;
+}
+.adm code {
+  background: #f1eee6;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.85em;
+}
+
+.adm .upload-box {
+  background: #fff;
+  border: 1.5px dashed #cfc9ba;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.adm .upload-box p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Product images */
+.adm .img-item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.adm .img-actions button {
+  padding: 5px 8px;
+  font-size: 0.75rem;
+}
+
+/* ---------- Orders ---------- */
+.adm .orders {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.adm .order-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.adm .order-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  background: #faf9f6;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.adm .order-head span {
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.adm .order-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 20px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.adm .order-body p {
+  margin-bottom: 4px;
+}
+.adm .order-body a {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+.adm select.status {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.adm .status.pending {
+  background: #fff1cf;
+  color: #8a6100;
+}
+.adm .status.confirmed {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.adm .status.shipped {
+  background: #ece3fb;
+  color: #6d3fc4;
+}
+.adm .status.delivered {
+  background: #d9f5e0;
+  color: #1f7a3d;
+}
+.adm .status.cancelled {
+  background: #fde0e0;
+  color: #b42318;
+}
+.adm .pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Login ---------- */
+.adm.login-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 20% 10%, #2b261c 0%, #14120e 60%);
+}
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+.login-card .adm-logo {
+  padding: 0 0 6px;
+  color: var(--ink);
+}
+.login-card h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+.login-card .muted {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-top: -6px;
+}
+.login-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.login-card input {
+  width: 100%;
+}
+.login-card button {
+  padding: 13px;
+  margin-top: 4px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .adm-shell {
+    grid-template-columns: 1fr;
+  }
+  .adm-side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    height: auto;
+    width: 270px;
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .adm-side.open {
+    transform: none;
+  }
+  .adm-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 55;
+  }
+  .adm .adm-burger {
+    display: grid;
+    place-items: center;
+    padding: 9px;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .adm-top {
+    padding: 16px 16px 0;
+  }
+  .adm-top h1 {
+    font-size: 1.3rem;
+  }
+  .adm-content {
+    padding: 4px 16px 60px;
+  }
+  .adm .order-body {
+    grid-template-columns: 1fr;
+  }
+  .adm .form {
+    padding: 16px;
+  }
+}

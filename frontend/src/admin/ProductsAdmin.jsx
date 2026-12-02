@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { adminApi, errorText } from "../adminApi";
-import { fmt } from "../utils";
+
+import { fmt, compressImage } from "../utils";
 
 const blank = {
   name: "",
@@ -94,10 +95,11 @@ export default function ProductsAdmin() {
       ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id],
     );
 
-  const pickFiles = (e) => {
+  const pickFiles = async (e) => {
     const files = Array.from(e.target.files || []);
-    setNewFiles((prev) => [...prev, ...files].slice(0, 6));
     e.target.value = "";
+    const small = await Promise.all(files.map((f) => compressImage(f)));
+    setNewFiles((prev) => [...prev, ...small].slice(0, 6));
   };
 
   const discount = Number(form.discount_percent) || 0;

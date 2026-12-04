@@ -724,3 +724,6 @@
 .hero-video {
   object-position: center 50%;
 }
+.p-img img.alt {
+  display: none;
+}

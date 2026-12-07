@@ -53,8 +53,8 @@ export default function Hero() {
     <section className="hero-lux" ref={root} key={lang}>
       <video
         className="hero-video"
-        src="/hero.mp4"
-        poster="/hero.jpg"
+        src="/hero-lite.mp4"
+        poster="/hero-lite.jpg"
         autoPlay
         muted
         loop

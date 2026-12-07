@@ -1,4 +1,12 @@
 export const fmt = (n) => `${Number(n).toLocaleString("fr-DZ")} DA`;
+
+// Asks Cloudinary for a small, modern-format (WebP/AVIF) version of an image
+export const optimize = (url, w = 600) =>
+  url && url.includes("res.cloudinary.com")
+    ? url.replace("/upload/", `/upload/f_auto,q_auto,w_${w}/`)
+    : url;
+
+// Shrinks a photo in the browser before upload (admin)
 export async function compressImage(file, maxSize = 1400, quality = 0.82) {
   if (!file.type.startsWith("image/")) return file;
 

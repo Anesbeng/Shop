@@ -31,10 +31,12 @@ export function CartProvider({ children }) {
         {
           variant_id: variant.id,
           product_id: product.id,
+          slug: product.slug,
           name: product.name,
           price: product.final_price ?? product.price,
           old_price:
             Number(product.discount_percent) > 0 ? product.price : null,
+          image: product.images?.[0]?.url || product.image_url || null,
           size: variant.size,
           stock: variant.stock,
           qty: 1,

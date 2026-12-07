@@ -727,3 +727,84 @@
 .p-img img.alt {
   display: none;
 }
+/* ---------- Motion ---------- */
+.intro {
+  --r: 0px;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #0e0d0c;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 55%,
+    transparent var(--r),
+    #000 calc(var(--r) + 2px)
+  );
+  mask-image: radial-gradient(
+    circle at 50% 55%,
+    transparent var(--r),
+    #000 calc(var(--r) + 2px)
+  );
+}
+.intro-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.intro-word {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  letter-spacing: 0.35em;
+  color: var(--ivory);
+  padding-inline-start: 0.35em;
+}
+.intro-line {
+  width: 90px;
+  height: 1px;
+  background: var(--gold);
+  transform-origin: left;
+}
+
+/* Sliding category pill */
+.lux .pills {
+  position: relative;
+}
+.pill-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  background: var(--ink);
+  border-radius: 999px;
+  z-index: 0;
+  pointer-events: none;
+}
+.lux .pills .chip {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.lux .pills .chip.on {
+  background: transparent;
+  color: var(--ivory);
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+  .lux *,
+  .lux *::before,
+  .lux *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

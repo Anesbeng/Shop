@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLang } from "../i18n";
+import { intro } from "../intro";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,7 +14,12 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       gsap
         .timeline({ defaults: { ease: "power4.out" } })
-        .from(".hero-eyebrow", { opacity: 0, y: 20, duration: 0.8, delay: 0.2 })
+        .from(".hero-eyebrow", {
+          opacity: 0,
+          y: 20,
+          duration: 0.8,
+          delay: intro.pending ? 1.6 : 0.2,
+        })
         .from(
           ".word > span",
           { yPercent: 115, duration: 1.2, stagger: 0.09 },

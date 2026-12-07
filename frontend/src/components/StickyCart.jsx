@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useCart } from "../CartContext";
 import { useLang } from "../i18n";
-import { fmt } from "../utils";
+import CountUp from "./CountUp";
 
 export default function StickyCart() {
   const { count, total } = useCart();
@@ -13,7 +13,9 @@ export default function StickyCart() {
       <span>
         {t("view_cart")} ({count})
       </span>
-      <b>{fmt(total)}</b>
+      <b>
+        <CountUp value={total} />
+      </b>
     </Link>
   );
 }

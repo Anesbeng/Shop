@@ -6,6 +6,8 @@ import { api } from "../api";
 import { useCart } from "../CartContext";
 import { useLang } from "../i18n";
 import Price from "./Price";
+import FilterBar from "./FilterBar";
+import Reveal from "./Reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -44,12 +46,16 @@ export default function ProductGrid() {
     [products, active],
   );
 
+  // Cards rise in one after another as they enter the screen
   useEffect(() => {
     if (!gridRef.current) return;
+
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray(".p-card");
       if (!cards.length) return;
-      gsap.set(cards, { opacity: 0, y: 60 });
+
+      gsap.set(cards, { opacity: 0, y: 50, scale: 0.96 });
+
       ScrollTrigger.batch(cards, {
         start: "top 92%",
         once: true,
@@ -57,42 +63,34 @@ export default function ProductGrid() {
           gsap.to(batch, {
             opacity: 1,
             y: 0,
-            duration: 0.9,
-            stagger: 0.12,
+            scale: 1,
+            duration: 1,
+            stagger: 0.1,
             ease: "power3.out",
+            clearProps: "transform",
           }),
       });
     }, gridRef);
+
     return () => ctx.revert();
   }, [active, products.length, loading]);
 
   return (
     <section id="products" className="collection">
-      <div className="collection-head">
+      <Reveal className="collection-head">
         <h2>{t("collection")}</h2>
-      </div>
+      </Reveal>
 
       {loading && <p className="note">{t("loading")}</p>}
       {error && !products.length && <p className="note error">{t("error")}</p>}
 
       {categories.length > 0 && (
-        <div className="filters">
-          <button
-            className={active === "all" ? "chip on" : "chip"}
-            onClick={() => setActive("all")}
-          >
-            {t("all")}
-          </button>
-          {categories.map((c) => (
-            <button
-              key={c.id}
-              className={active === c.slug ? "chip on" : "chip"}
-              onClick={() => setActive(c.slug)}
-            >
-              {c.name}
-            </button>
-          ))}
-        </div>
+        <FilterBar
+          allLabel={t("all")}
+          items={categories.map((c) => ({ key: c.slug, label: c.name }))}
+          active={active}
+          onChange={setActive}
+        />
       )}
 
       <div className="p-grid" ref={gridRef}>
@@ -102,15 +100,11 @@ export default function ProductGrid() {
           const selected = p.variants.find((v) => v.id === selectedId);
           const soldOut = p.total_stock === 0;
           const cover = p.images?.[0]?.url || p.image_url;
-          const second = p.images?.[1]?.url;
 
           return (
             <article className="p-card" key={p.id}>
               <Link to={`/product/${p.slug}`} className="p-img">
                 <img src={cover} alt={p.name} loading="lazy" />
-                {second && (
-                  <img className="alt" src={second} alt="" loading="lazy" />
-                )}
                 {p.discount_percent > 0 && (
                   <span className="sale-tag">-{p.discount_percent}%</span>
                 )}

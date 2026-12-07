@@ -5,6 +5,7 @@ import Price from "../components/Price";
 import { api } from "../api";
 import { useCart } from "../CartContext";
 import { useLang } from "../i18n";
+import Reveal from "../components/Reveal";
 
 export default function ProductPage() {
   const { slug } = useParams();
@@ -44,7 +45,7 @@ export default function ProductPage() {
 
     return (
       <div className="pp">
-        <div className="pp-gallery">
+        <Reveal className="pp-gallery">
           <div className="pp-main">
             {gallery[idx] && <img src={gallery[idx]} alt={product.name} />}
             {product.discount_percent > 0 && (
@@ -64,9 +65,9 @@ export default function ProductPage() {
               ))}
             </div>
           )}
-        </div>
+        </Reveal>
 
-        <div className="pp-info">
+        <Reveal className="pp-info">
           {product.category && (
             <span className="cat">{product.category.name}</span>
           )}
@@ -122,7 +123,7 @@ export default function ProductPage() {
           <Link to="/" className="pp-link">
             {t("back")}
           </Link>
-        </div>
+        </Reveal>
       </div>
     );
   };

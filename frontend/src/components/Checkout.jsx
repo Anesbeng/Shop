@@ -3,6 +3,7 @@ import { api } from "../api";
 import { useCart } from "../CartContext";
 import { fmt } from "../utils";
 import { Link } from "react-router-dom";
+import CountUp from "./CountUp";
 
 const empty = {
   customer_name: "",
@@ -166,17 +167,25 @@ export default function Checkout() {
           <div className="summary">
             <div>
               <span>Products</span>
-              <span>{fmt(total)}</span>
+              <span>
+                <CountUp value={total} />
+              </span>
             </div>
             <div>
               <span>Delivery{wilaya ? ` (${wilaya.name})` : ""}</span>
               <span>
-                {delivery !== null ? fmt(delivery) : "Select a wilaya"}
+                {delivery !== null ? (
+                  <CountUp value={delivery} />
+                ) : (
+                  "Select a wilaya"
+                )}
               </span>
             </div>
             <div className="final">
               <span>Final price</span>
-              <span>{finalPrice !== null ? fmt(finalPrice) : "—"}</span>
+              <span>
+                {finalPrice !== null ? <CountUp value={finalPrice} /> : "—"}
+              </span>
             </div>
           </div>
 

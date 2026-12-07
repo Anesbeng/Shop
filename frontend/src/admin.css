@@ -568,3 +568,57 @@
     padding: 16px;
   }
 }
+@keyframes admBlur {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes admIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.adm-content > div {
+  animation: admBlur 0.5s ease both;
+}
+.adm .order-card,
+.adm .stat,
+.adm .day-head {
+  animation: admIn 0.5s ease both;
+}
+.adm .stat:nth-child(2),
+.adm .orders > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+.adm .orders > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+.adm .orders > :nth-child(4) {
+  animation-delay: 0.18s;
+}
+.adm .orders > :nth-child(5) {
+  animation-delay: 0.24s;
+}
+.adm .orders > :nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm *,
+  .adm *::before,
+  .adm *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -2,14 +2,14 @@ import ShopLayout from "./components/ShopLayout";
 import Hero from "./components/Hero";
 import TrustBar from "./components/TrustBar";
 import ProductGrid from "./components/ProductGrid";
-import StickyCart from "./components/StickyCart";
+import Reveal from "./components/Reveal";
 import { SHOP } from "./config";
 import { useLang } from "./i18n";
 
 function Footer() {
   const { t } = useLang();
   return (
-    <footer className="lux-footer">
+    <Reveal as="footer" className="lux-footer" y={50}>
       <h3>{SHOP.name}</h3>
       <a href={SHOP.instagram} target="_blank" rel="noreferrer">
         {t("follow")} · {SHOP.instagramHandle}
@@ -24,18 +24,17 @@ function Footer() {
       <p>
         © 2026 {SHOP.name}. {t("rights")}
       </p>
-    </footer>
+    </Reveal>
   );
 }
 
 export default function App() {
   return (
-    <ShopLayout>
+    <ShopLayout sticky>
       <Hero />
       <TrustBar />
       <ProductGrid />
       <Footer />
-      <StickyCart />
     </ShopLayout>
   );
 }

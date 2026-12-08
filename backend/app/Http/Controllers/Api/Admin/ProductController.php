@@ -61,16 +61,23 @@ class ProductController extends Controller
         return $product->fresh(['variants', 'category', 'images']);
     }
 
-    public function destroy(Product $product)
-    {
-        if (OrderItem::where('product_id', $product->id)->exists()) {
-            $product->update(['is_active' => false]);
-            return response()->json(['message' => 'Product is used in orders, so it was hidden instead of deleted.']);
-        }
+public function destroy(Product $product)
+{
+    // Remember the photos, delete the product, then remove the files
+    $urls = $product->images()->get()->map(fn ($img) => $img->getRawOriginal('url'))->all();
 
-        $product->delete();
-        return response()->json(['message' => 'Product deleted.']);
+    $product->delete(); // sizes and image rows go with it; old order lines keep their name
+
+    foreach ($urls as $url) {
+        try {
+            ImageStore::delete($url);
+        } catch (\Throwable $e) {
+            // the product is already deleted: a leftover file is not worth an error
+        }
     }
+
+    return response()->json(['message' => 'Product deleted permanently.']);
+}
 
     private function validated(Request $request): array
     {

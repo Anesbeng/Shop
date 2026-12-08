@@ -59,6 +59,7 @@ class OrderController extends Controller
                 $lines[] = [
                     'product_id'         => $product->id,
                     'product_variant_id' => $variant->id,
+                    'product_name'       => $product->name,
                     'size'               => $variant->size,
                     'quantity'           => $item['quantity'],
                     'unit_price'         => $unitPrice,

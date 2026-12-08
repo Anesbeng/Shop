@@ -31,6 +31,7 @@ Route::delete('/categories/{category}', [AdminCategoryController::class, 'destro
 
     Route::get('/orders', [AdminOrderController::class, 'index']);
     Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus']);
+    Route::delete('/orders/{order}', [AdminOrderController::class, 'destroy']);
 
     Route::get('/wilayas', [AdminWilayaController::class, 'index']);
     Route::post('/wilayas/import', [AdminWilayaController::class, 'import']);

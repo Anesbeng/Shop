@@ -158,9 +158,14 @@ export default function ProductsAdmin() {
   };
 
   const remove = async (p) => {
-    if (!window.confirm(`Delete "${p.name}"?`)) return;
+    const ok = window.confirm(
+      `Delete "${p.name}" permanently?\n\nIts photos are deleted too. Past orders keep their history.`,
+    );
+    if (!ok) return;
+
     try {
       const res = await adminApi.delete(`/admin/products/${p.id}`);
+      if (editing === p.id) reset();
       setMsg({ type: "ok", text: res.data.message });
       load();
     } catch (err) {

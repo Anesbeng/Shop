@@ -68,9 +68,15 @@ export default function OrdersAdmin() {
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [exporting, setExporting] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
-  // Works even if the backend does not send a summary yet
+  // Delete confirmation window
+  const [toDelete, setToDelete] = useState(null);
+  const [restock, setRestock] = useState(true);
+  const [deleting, setDeleting] = useState(false);
+
   const summary = data.summary ?? { orders: data.total, revenue: 0 };
 
   const query = useMemo(
@@ -91,7 +97,7 @@ export default function OrdersAdmin() {
         .finally(() => setLoading(false));
     }, 300); // short pause while typing in the search box
     return () => clearTimeout(timer);
-  }, [query, page]);
+  }, [query, page, reloadKey]);
 
   const choosePreset = (key) => {
     setPreset(key);
@@ -134,6 +140,30 @@ export default function OrdersAdmin() {
       }));
     } catch (err) {
       setError(errorText(err));
+    }
+  };
+
+  const askDelete = (order) => {
+    setToDelete(order);
+    // Real orders already on their way: don't put the pieces back by default
+    setRestock(!["shipped", "delivered"].includes(order.status));
+  };
+
+  const confirmDelete = async () => {
+    setDeleting(true);
+    try {
+      const res = await adminApi.delete(`/admin/orders/${toDelete.id}`, {
+        params: { restock: restock ? 1 : 0 },
+      });
+      setNotice(res.data.message);
+      setError("");
+      if (data.data.length === 1 && page > 1) setPage(page - 1);
+      setReloadKey((k) => k + 1);
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setDeleting(false);
+      setToDelete(null);
     }
   };
 
@@ -221,6 +251,7 @@ export default function OrdersAdmin() {
         </div>
       </div>
 
+      {notice && <p className="ok">{notice}</p>}
       {error && <p className="error">{error}</p>}
       {loading && <p className="muted">Loading...</p>}
 
@@ -279,7 +310,7 @@ export default function OrdersAdmin() {
                   <div>
                     {o.items.map((i) => (
                       <p key={i.id}>
-                        {i.product?.name || "Deleted product"}
+                        {i.product_name || i.product?.name || "Deleted product"}
                         {i.size && i.size !== "Unique"
                           ? ` (size ${i.size})`
                           : ""}{" "}
@@ -303,6 +334,9 @@ export default function OrdersAdmin() {
                   >
                     WhatsApp the customer
                   </a>
+                  <button className="danger" onClick={() => askDelete(o)}>
+                    Delete order
+                  </button>
                 </div>
               </div>
             ))}
@@ -333,6 +367,45 @@ export default function OrdersAdmin() {
           Next
         </button>
       </div>
+
+      {toDelete && (
+        <div
+          className="modal-bg"
+          onClick={() => !deleting && setToDelete(null)}
+        >
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <h3>Delete order #{toDelete.id}?</h3>
+            <p>
+              {toDelete.customer_name} · {fmt(toDelete.total)}. This cannot be
+              undone.
+            </p>
+            <label>
+              <input
+                type="checkbox"
+                checked={restock}
+                onChange={(e) => setRestock(e.target.checked)}
+              />
+              Put the items back in stock
+            </label>
+            <div className="modal-actions">
+              <button
+                className="ghost"
+                onClick={() => setToDelete(null)}
+                disabled={deleting}
+              >
+                Cancel
+              </button>
+              <button
+                className="danger"
+                onClick={confirmDelete}
+                disabled={deleting}
+              >
+                {deleting ? "Deleting..." : "Delete order"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

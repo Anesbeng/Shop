@@ -763,3 +763,44 @@
 .adm .orders > :nth-child(n + 5) {
   animation-delay: 0.24s;
 }
+.adm .modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  padding: 16px;
+}
+.adm .modal {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+.adm .modal h3 {
+  font-size: 1.15rem;
+}
+.adm .modal p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.adm .modal label {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.adm .modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}

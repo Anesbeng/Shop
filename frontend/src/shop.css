@@ -1295,3 +1295,46 @@
     grid-template-columns: 72px 1fr;
   }
 }
+/* ---------- Mobile fixes ---------- */
+
+/* Selected size: always black with white text, even with the "sticky hover" of touch screens */
+.lux .size.on,
+.lux .size.on:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--ivory);
+  border-color: var(--ink);
+}
+
+/* Same protection for the sliding category pill */
+.lux .pills .chip.on,
+.lux .pills .chip.on:hover:not(:disabled) {
+  background: transparent;
+  color: var(--ivory);
+  border-color: transparent;
+}
+
+/* Bottom "View cart" bar: readable text, safe on iPhones with the home bar */
+.lux .sticky-cart {
+  color: var(--ivory);
+  inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px)) 12px;
+}
+.lux .sticky-cart b {
+  color: #e6cfa3;
+  font-weight: 600;
+}
+
+/* On touch screens, buttons must not stay in their hover color after a tap */
+@media (hover: none) {
+  .lux .add:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+  .lux .qty-pill button:hover:not(:disabled) {
+    background: transparent;
+    color: var(--ink);
+  }
+  .lux .sum-card button:hover:not(:disabled) {
+    background: var(--ivory);
+    color: var(--ink);
+  }
+}
